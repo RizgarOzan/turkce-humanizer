@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "turkce-humanizer",
+  "description": "Türkçe yapay zekâ metnini, ne dediğini değiştirmeden yazarın kendi sesine çevirir.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Rızgar Ozan",
+    "url": "https://github.com/RizgarOzan"
+  },
+  "homepage": "https://github.com/RizgarOzan/turkce-humanizer",
+  "repository": "https://github.com/RizgarOzan/turkce-humanizer",
+  "license": "MIT",
+  "keywords": ["turkish", "türkçe", "writing", "editing", "humanize", "yazı", "düzenleme"],
+  "skills": ["./"]
+}

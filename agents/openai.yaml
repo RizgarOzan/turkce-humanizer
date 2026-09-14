@@ -1,0 +1,4 @@
+interface:
+  display_name: "Türkçe Humanizer"
+  short_description: "Türkçe yapay zekâ metnini yazarın sesine çevir"
+  default_prompt: "$turkce-humanizer ile bu metni, olguları değiştirmeden benim sesimle yeniden yaz."
