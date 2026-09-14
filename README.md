@@ -80,9 +80,20 @@ python scripts/tara.py odev.md
 
 Dil modeli her adımda en olası devamı seçer; bu yüzden en geniş okur kitlesine uyan seçimi yapar. İnsan tek bir okur ve tek bir konu için yazar. Türkçede bunun üstüne iki katman biner: İngilizce kalıpların birebir çevirisi ve Türkçe akademik yazının kendi klişelerinin üst üste yığılması. Skill'in aradığı her belirti bu "en güvenli seçim"in bir biçimidir.
 
-Skill bulduğu her belirtiyi en güçlüsünden başlayarak işaretler. Özgün yapıyı sabit saymadan bir taslak yazar, taslağı kalıplara ve özgün iddialara karşı denetler, sonra son hâli yazar. Hiçbir şey uydurmaz: ad, sayı, tarih, alıntı ve atıf kaynaktan ya da yazardan gelmek zorundadır; eksikse uydurmak yerine sorar.
+Skill bulduğu her belirtiyi en güçlüsünden başlayarak işaretler. Özgün yapıyı sabit saymadan bir taslak yazar, taslağı özgün iddialara, kişiye, zamana ve kalıplara karşı denetler, sonra son hâli yazar. Hiçbir şey uydurmaz: ad, sayı, tarih, alıntı ve atıf kaynaktan ya da yazardan gelmek zorundadır; eksikse uydurmak yerine sorar. Bir iddiayı zayıflatmak ya da güçlendirmek de hata sayılır; çıkardığı ya da değiştirdiği iddiayı sana açıkça söyler.
 
-Metin yapıştırdığında skill işini gösterir: ilk yeniden yazım, hâlâ yapay tınlayan yerlerin kısa eleştirisi ve son sürüm. Dosya verdiğinde yalnızca düzyazıyı değiştirir; kod, veri, üstbilgi ve bağlantı hedeflerine dokunmaz. Kişisel yazı yazarın görüşlerini ve tuhaflıklarını korur. Teknik ve referans metni yansız ve düz kalır.
+Metin yapıştırdığında önce son metni, altında en fazla beş maddelik bir "Neleri değiştirdim" listesi verir; taslağı ancak istersen gösterir. Dosya verdiğinde yalnızca düzyazıyı değiştirir, kod, veri, üstbilgi ve bağlantı hedeflerine dokunmaz ve üç satırlık bir özet yazar. Zaten insan yazısı olan metni yeniden yazmaz. Kişisel yazı yazarın görüşlerini ve tuhaflıklarını korur. Teknik ve referans metni yansız ve düz kalır.
+
+### Ne kadar işe yarıyor
+
+`evals/` altındaki 15 senaryoda (ödev, blog, tanıtım, README, e-posta, LinkedIn, makale özeti, TÜBİTAK özeti, ürün açıklaması, tez önsözü, basın bülteni, niyet mektubu, istem enjeksiyonu ve dokunulmaması gereken bir insan metni) aynı model skill'le ve skill'siz çalıştırıldı. Çıktılar A/B diye karıştırılıp hangisinin skill'li olduğunu bilmeyen bir model puanlayıcıya verildi.
+
+| Tur | Karşılaştırma | Skill'li kazandı | Not |
+|---|---|---|---|
+| 1.1.0 adayı, tam set | 16 | 12 | eski on senaryonun dokuzu |
+| 1.1.0, düzeltilen ve hiç görülmemiş senaryolar | 7 | 6 | yeni iki senaryoda dörtte üç |
+
+Farkın çoğu sadakatte (iddialar korunuyor mu, uydurma var mı) ve talimata uymada çıktı: 10 üzerinden sadakat 8,7'ye 7,7-8,1, talimat 8,7-8,8'e 8,2-8,4. Doğallıkta iki taraf başa baş. Yani skill'in asıl kazancı, metni ne dediğini bozmadan temizlemesi. Tek model, tek puanlayıcı ve küçük bir set söz konusu; sayıları gösterge olarak oku.
 
 ## 25 kalıp
 
@@ -144,6 +155,7 @@ Yeni bir kalıp, eksik bir belirti ifadesi ya da daha iyi bir örnek gördüysen
 
 ## Sürüm geçmişi
 
+- **1.1.0**: 15 senaryoluk değerlendirme seti (`evals/`) ve kör karşılaştırmayla altı tur. İddialar artık gücüyle korunur, çıkan ya da değişen iddia kullanıcıya söylenir; dolgu ile iddia ayrıldı, beklentideki şişirme ("önemli katkılar sağlaması beklenmektedir") dolgu sayılır. Yanıt biçimi: önce son metin, altında en fazla beş maddelik değişiklik listesi. Metindeki talimatlar uygulanmaz, bildirilir. Ödevde uzunluk ve yapı korunur, boşluk uydurmayla doldurulmaz. `tara.py`: Türkçe küçük harf (I/ı), ek toleranslı eşleşme, sözcük sınırı, kod blokları ve konuşma çizgisi hariç, zayıf kalıplar üçten azsa sayılmaz.
 - **1.0.0**: İlk sürüm. 25 kalıp; Türkçeye özgü §1, §4, §10, §11, §16 ve §21; model gerektirmeyen `scripts/tara.py` tarayıcısı; örnekleri denetleyen `scripts/test-patterns.py`.
 
 ## Lisans

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL_PATH = ROOT / "SKILL.md"
 
 _TR_LOWER = str.maketrans("IİĞÜŞÖÇ", "ıiğüşöç")
+JOKER = r"\S*\s+(?:[^\s.!?;:]+\s+){0,4}?"
 
 
 def lower(text: str) -> str:
@@ -58,7 +59,7 @@ def parse_skill(path: Path = SKILL_PATH) -> list[Pattern]:
         if line.startswith("**Belirti:**"):
             body = line[len("**Belirti:**"):].strip()
             current.phrases = [p.strip() for p in body.split(";") if p.strip()]
-        elif "*tek başına zayıf*" in line:
+        elif "tek başına zayıf" in lower(line):
             current.weak_alone = True
         if line.startswith("**Önce"):
             text, i = _quote_block(lines, i + 1)
@@ -78,21 +79,60 @@ def find_phrases(text: str, phrases: list[str]) -> list[str]:
     hits = []
     for phrase in phrases:
         p = lower(phrase)
-        # "… X" biçimindeki şablon ifadelerde üç noktayı joker say
-        parts = [re.escape(s.strip()) for s in p.split("…") if s.strip()]
+        body = p[1:] if p.startswith("-") else p
+        # "…" joker: aynı cümle içinde en fazla dört sözcük (ekli sözcük tek sayılır)
+        parts = [re.escape(s.strip()) for s in body.split("…") if s.strip()]
         if not parts:
             continue
-        core = r".{0,40}?".join(parts)
+        core = JOKER.join(parts)
         # "-mektedir" gibi ek kalıpları ve ", ve" gibi noktalama kalıpları kelime içinde
         # aranır; harfle başlayanlar kelime başında. Türkçe ekler sağ sınırı bozduğu için
         # sağda harf devamına her zaman izin verilir.
         if p.startswith("-"):
-            core = r".{0,40}?".join(re.escape(s.strip()) for s in p[1:].split("…") if s.strip())
             regex = core
         elif p[0].isalpha():
             regex = rf"(?<![^\W\d_]){core}"
         else:
-            regex = core
+            # ", ve" gibi noktalama kalıpları: sonraki harf yeni bir sözcüğün devamı olmasın
+            # (", veri" eşleşmesin)
+            regex = core + (r"(?![^\W\d_])" if body[-1].isalpha() else "")
         if re.search(regex, low):
             hits.append(phrase)
     return hits
+
+
+def strip_code(text: str) -> str:
+    """Kod bloklarını ve satır içi kodu siler; satır sayısı korunur."""
+    text = re.sub(r"```.*?```", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.DOTALL)
+    return re.sub(r"`[^`\n]+`", "", text)
+
+
+def scan(text: str, patterns: list[Pattern] | None = None) -> list[dict]:
+    """Düzyazıdaki belirti ifadelerini satır satır bulur."""
+    patterns = [p for p in (patterns or parse_skill()) if p.phrases]
+    out = []
+    for lineno, line in enumerate(strip_code(text).splitlines(), start=1):
+        for p in patterns:
+            for phrase in find_phrases(line, p.phrases):
+                out.append({"satir": lineno, "kalip": p.number, "baslik": p.title,
+                            "ifade": phrase, "zayif": p.weak_alone})
+    return out
+
+
+def counted(findings: list[dict]) -> list[dict]:
+    """Sayılan bulgular: güçlüler her zaman; zayıflar ancak üç ya da daha fazlaysa (§ 'Ne zaman dokunulmaz')."""
+    weak = [f for f in findings if f["zayif"]]
+    strong = [f for f in findings if not f["zayif"]]
+    return strong + (weak if len(weak) >= 3 else [])
+
+
+def dash_lines(text: str) -> list[int]:
+    """Uzun/kısa tire içeren satırlar. Satır başındaki konuşma çizgisi (TDK) sayılmaz."""
+    out = []
+    for n, line in enumerate(text.splitlines(), start=1):
+        body = line.lstrip()
+        if body[:2] in ("— ", "– "):
+            body = body[2:]
+        if "—" in body or "–" in body:
+            out.append(n)
+    return out

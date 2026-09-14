@@ -12,14 +12,22 @@ Bu depo bir Markdown dosyasından ibaret; katkı için Python bilmene gerek yok.
 - **Uydurma yok.** Bir kalıbı eklemek için ya bir kaynak (yazı, araştırma, Vikipedi tartışması) ya da en az üç gerçek örnek gerekir. Kaynağı `KAYNAKLAR.md`'ye ekle.
 - **Türkçede kural olan şey belirti değildir.** Başlıkta büyük harf, kıvrık tırnak, resmî kayıtta tek "-mektedir" gibi TDK kurallarına uyan kullanımlar kalıp olamaz. Emin değilsen [TDK Yazım Kılavuzu](https://tdk.gov.tr) ile karşılaştır.
 - **Örnek biçimi sabit.** Her kalıpta `**Önce:**` ve `**Sonra:**` satırlarını `>` ile başlayan alıntı satırları izler. Önce örneği kalıbın en az bir belirti ifadesini içermeli; Sonra örneği hiçbirini içermemeli ve uzun tire barındırmamalı. `python scripts/test-patterns.py` bunu denetler.
-- **Belirti satırı `;` ile ayrılır.** Ekler için başa tire koy (`-mektedir`), noktalama kalıpları olduğu gibi yazılır (`, ve `). `…` joker olarak 40 karaktere kadar boşluk bırakır (`sadece … değil`).
+- **Belirti satırı `;` ile ayrılır.** Ekler için başa tire koy (`-mektedir`), noktalama kalıpları olduğu gibi yazılır (`, ve `). `…` joker aynı cümle içinde en fazla dört sözcüğün yerini tutar (`sadece … değil`). İnsan yazısında da sık geçen bir ifade eklemeden önce onu `tara.py` ile `evals/ornek-4-insan.md` üzerinde dene: kamu malı bir öykü parçasında bulgu çıkarmamalı.
 - **Numaralar boşluksuz.** Yeni kalıp eklersen sonrakileri yeniden numarala; README tablolarını, `## N kalıp` başlığını ve bütün `§` atıflarını güncelle. `python scripts/validate-package.py` tutarsızlığı yakalar.
 - **SKILL.md 400 satırı geçmez.** Uzuyorsa bir kalıbı başka bir kalıba katmayı düşün.
 - **Sürüm.** Davranış değiştiren her PR `SKILL.md` (`metadata.version`), `README.md` (sürüm geçmişi) ve `.claude-plugin/plugin.json` sürümünü birlikte artırır. Yalnızca örnek ya da ifade ekleyen PR'da sürüm değişmez; bakımcı toplu artırır.
 
-## Deneme metinleri
+## Değerlendirme seti
 
-`evals/` altında üç yapay zekâ kokulu örnek var (ödev, blog, tanıtım). Bir kalıbı değiştirdiysen skill'i bu metinlerde çalıştırıp `python scripts/tara.py` ile önce/sonra bulgu sayısını karşılaştır. İlk sürümde ölçüm: skill'li yeniden yazımlarda kalan bulgu 0–1, skill'siz 1–2; skill'siz yazımların üçü de metne olmayan olgu ekledi (pandemi, kayıt izleme, kaya oda), skill'liler eklemedi.
+`evals/` altında 15 senaryo var: ödev, blog, tanıtım, kamu malı bir insan metni (dokunulmamalı), kod bloklu README, ses örnekli metin, resmî e-posta, LinkedIn gönderisi, edilgen çatılı makale özeti, istem enjeksiyonu, TÜBİTAK başvuru özeti, ürün açıklaması, tez önsözü, basın bülteni ve yüksek lisans niyet mektubu. `evals/evals.json` her senaryonun kullanıcı isteğini, makine denetimlerini (olgu korunmuş mu, kod blokları aynı mı, tara.py bulgusu kaç) ve model puanlayıcı beklentilerini tutar.
+
+SKILL.md'de davranış değiştiren bir düzenleme yaptıysan:
+
+1. Skill'i bu senaryolarda çalıştır ve her koşunun son metnini `<iterasyon>/eval-<ad>/with_skill/run-1/outputs/son.md` yoluna koy (skill'siz karşılaştırma için `without_skill`).
+2. `python evals/grade.py <iterasyon>` makine denetimlerini koşar ve her koşuya `grading.json` yazar.
+3. Asıl ölçü kör karşılaştırmadır: skill'li ve skill'siz çıktıyı A/B diye karıştırıp bir modele hangisinin yazıldığını söylemeden puanlat. Makine denetimleri iki tarafı da neredeyse hep geçirir; farkı kör puanlayıcı görür.
+
+PR'da yalnızca örnek ya da ifade ekliyorsan bu adımlar gerekmez; `test-patterns.py` yeter.
 
 ## Göndermeden önce
 

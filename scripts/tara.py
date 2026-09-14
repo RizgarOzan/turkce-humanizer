@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.stdout.reconfigure(encoding="utf-8")
 
-from tr import find_phrases, parse_skill  # noqa: E402
+from tr import counted, dash_lines, scan, strip_code  # noqa: E402
 
 
 def main() -> int:
@@ -32,30 +32,27 @@ def main() -> int:
     args = ap.parse_args()
 
     text = sys.stdin.read() if args.dosya == "-" else Path(args.dosya).read_text(encoding="utf-8")
-    patterns = [p for p in parse_skill() if p.phrases]
-
-    findings = []
-    for lineno, line in enumerate(text.splitlines(), start=1):
-        for p in patterns:
-            for phrase in find_phrases(line, p.phrases):
-                findings.append({"satir": lineno, "kalip": p.number, "baslik": p.title, "ifade": phrase})
-
-    dash_lines = [n for n, l in enumerate(text.splitlines(), 1) if "—" in l or "–" in l]
+    findings = scan(text)
+    dashes = dash_lines(strip_code(text))
+    n_counted = len(counted(findings))
 
     if args.json:
-        print(json.dumps({"bulgular": findings, "tireli_satirlar": dash_lines}, ensure_ascii=False, indent=2))
+        print(json.dumps({"bulgular": findings, "sayilan": n_counted, "tireli_satirlar": dashes},
+                         ensure_ascii=False, indent=2))
         return 0
 
-    if not findings and not dash_lines:
+    if not findings and not dashes:
         print("Belirti listesinden hiçbir ifade bulunamadı.")
         return 0
     for f in findings:
-        print(f"satır {f['satir']:>4}  §{f['kalip']:<2} {f['baslik']}: \"{f['ifade']}\"")
-    if dash_lines:
-        print(f"uzun/kısa tire içeren satırlar: {', '.join(map(str, dash_lines))}")
+        weak = " (tek başına zayıf)" if f["zayif"] else ""
+        print(f"satır {f['satir']:>4}  §{f['kalip']:<2} {f['baslik']}: \"{f['ifade']}\"{weak}")
+    if dashes:
+        print(f"uzun/kısa tire içeren satırlar (konuşma çizgisi hariç): {', '.join(map(str, dashes))}")
     counts = Counter(f["kalip"] for f in findings)
     print()
     print("özet:", ", ".join(f"§{k}×{v}" for k, v in sorted(counts.items())) or "yok")
+    print(f"sayılan bulgu: {n_counted} (zayıf kalıplar ancak üç ya da daha fazlaysa sayılır)")
     return 0
 
 
