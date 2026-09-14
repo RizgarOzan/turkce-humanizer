@@ -79,8 +79,8 @@ Güncel model metninin en güçlü ve en sık belirtileri. Tek görüşte düzen
 
 ### 3. Derin görünen sözler
 
-**Belirti:** asıl mesele; asıl soru şu; işin özü; özünde; esasında; temelde; aslına bakarsanız; daha derinde; X'in dili; X'in dilidir; X'in mimarisi; X'in para birimi; bir aynadır; bir tuzağa dönüşür; X'in DNA'sı
-**Sorun:** Sıradan bir nokta gizli bir hakikat ya da özdeyiş gibi giydirilir; giydirme ayrıntı eklemez. Sözü somut iddiayla değiştir.
+**Belirti:** asıl mesele; asıl soru şu; işin özü; özünde; esasında; temelde; aslına bakarsanız; daha derinde; X'in dili; X'in dilidir; X'in mimarisi; X'in para birimi; bir aynadır; bir tuzağa dönüşür; X'in DNA'sı; gizli kahraman; X'in sırrı; X'in anahtarı
+**Sorun:** Sıradan bir nokta gizli bir hakikat ya da özdeyiş gibi giydirilir; giydirme ayrıntı eklemez. Sözü somut iddiayla değiştir. Başlıklara da bak: "Performansın Gizli Kahramanı" gibi bir başlık aynı kalıbın tıklama tuzağı biçimidir.
 **Önce:**
 > Asıl soru şu: ekipler uyum sağlayabilecek mi? İşin özünde mesele kurumsal hazırlık.
 **Sonra:**

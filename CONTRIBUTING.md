@@ -17,6 +17,10 @@ Bu depo bir Markdown dosyasından ibaret; katkı için Python bilmene gerek yok.
 - **SKILL.md 400 satırı geçmez.** Uzuyorsa bir kalıbı başka bir kalıba katmayı düşün.
 - **Sürüm.** Davranış değiştiren her PR `SKILL.md` (`metadata.version`), `README.md` (sürüm geçmişi) ve `.claude-plugin/plugin.json` sürümünü birlikte artırır. Yalnızca örnek ya da ifade ekleyen PR'da sürüm değişmez; bakımcı toplu artırır.
 
+## Deneme metinleri
+
+`evals/` altında üç yapay zekâ kokulu örnek var (ödev, blog, tanıtım). Bir kalıbı değiştirdiysen skill'i bu metinlerde çalıştırıp `python scripts/tara.py` ile önce/sonra bulgu sayısını karşılaştır. İlk sürümde ölçüm: skill'li yeniden yazımlarda kalan bulgu 0–1, skill'siz 1–2; skill'siz yazımların üçü de metne olmayan olgu ekledi (pandemi, kayıt izleme, kaya oda), skill'liler eklemedi.
+
 ## Göndermeden önce
 
 ```bash
