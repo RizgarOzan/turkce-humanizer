@@ -52,7 +52,7 @@ def main() -> int:
     counts = Counter(f["kalip"] for f in findings)
     print()
     print("özet:", ", ".join(f"§{k}×{v}" for k, v in sorted(counts.items())) or "yok")
-    print(f"sayılan bulgu: {n_counted} (zayıf kalıplar ancak üç ya da daha fazlaysa sayılır)")
+    print(f"sayılan bulgu: {n_counted} (zayıf belirtiler ancak yanlarında güçlü bir belirti\n               varsa ya da üç ayrı kalıptan altı taneyse sayılır)")
     return 0
 
 

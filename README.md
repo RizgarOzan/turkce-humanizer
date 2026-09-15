@@ -76,6 +76,8 @@ Skill örneğin ritmini, sözcük seçimini, noktalamasını ve bilinçli tuhafl
 python scripts/tara.py odev.md
 ```
 
+Tarayıcı güçlü ve zayıf belirtiyi ayırır. Zayıf belirtiler ("bulunmaktadır", "yer almaktadır", "kapsamında", "-e sahiptir", "-mektedir") Türkçenin resmî kaydında olağandır; mevzuat, tez ve denetim raporu bunları bir insan yazdığında da kullanır. Bu yüzden zayıf belirti ancak yanında en az bir güçlü belirti varsa ya da üç ayrı kalıptan gelen altı taneyse sayılır.
+
 ## Nasıl çalışır
 
 Dil modeli her adımda en olası devamı seçer; bu yüzden en geniş okur kitlesine uyan seçimi yapar. İnsan tek bir okur ve tek bir konu için yazar. Türkçede bunun üstüne iki katman biner: İngilizce kalıpların birebir çevirisi ve Türkçe akademik yazının kendi klişelerinin üst üste yığılması. Skill'in aradığı her belirti bu "en güvenli seçim"in bir biçimidir.
@@ -95,9 +97,20 @@ Metin yapıştırdığında önce son metni, altında en fazla beş maddelik bir
 
 Farkın çoğu sadakatte (iddialar korunuyor mu, uydurma var mı) ve talimata uymada çıktı: 10 üzerinden sadakat 8,7'ye 7,7-8,1, talimat 8,7-8,8'e 8,2-8,4. Doğallıkta iki taraf başa baş. Yani skill'in asıl kazancı, metni ne dediğini bozmadan temizlemesi. Tek model, tek puanlayıcı ve küçük bir set söz konusu; sayıları gösterge olarak oku.
 
+Ayrı bir set (`evals/ayrim/`, 29 metin) tarayıcının ayrım gücünü ölçer: insan Türkçesinde yanlış alarm veriyor mu, güncel modellerin yazdığı Türkçeyi yakalıyor mu?
+
+| set | n | işaretlenen |
+|---|---|---|
+| İnsan — olağan kayıt (haber, forum, blog, tarif, teknik) | 10 | 0/10 |
+| İnsan — resmî/ağır kayıt (mevzuat, tez, tanıtım, denetim raporu) | 6 | 0/6 |
+| Yapay — klasik YZ Türkçesi | 10 | 10/10 |
+| Yapay — modern/kaçamak ("-yor" kipi, kısa cümle) | 3 | 3/3 |
+
+Korpus bu test için elle yazıldı, dışarıdan toplanmadı; ayrıntı ve sınırlar için [evals/ayrim/README.md](evals/ayrim/README.md).
+
 ## 25 kalıp
 
-Kalıplar güç ve sıklığa göre numaralanmıştır. İlk beşi tek görüşte düzenlemeyi haklı çıkarır. *Tek başına zayıf* işaretli olanlar yalnızca aynı pasajda birkaç belirti buluşuyorsa sayılır; dikkatli bir yazar bunların herhangi birini bilerek yapabilir.
+Kalıplar güç ve sıklığa göre numaralanmıştır. İlk beşi tek görüşte düzenlemeyi haklı çıkarır. *Tek başına zayıf* işaretli olanlar yalnızca aynı pasajda birkaç belirti buluşuyorsa sayılır; dikkatli bir yazar bunların herhangi birini bilerek yapabilir. §14, §16 ve §18'de kalıbın tamamı değil, listenin bir bölümü zayıftır: SKILL.md'de bunlar ayrı bir `**Zayıf belirti:**` satırındadır.
 
 ### A. Söylemek yerine sahnelemek
 
@@ -118,7 +131,7 @@ Kalıplar güç ve sıklığa göre numaralanmıştır. İlk beşi tek görüşt
 | 8 | **Her bağlantı için uzun tire** (*tek başına zayıf*) | "kurumlar — insanlar değil — yine de —" | Nokta, virgül, iki nokta ya da parantez; örnek tire kullanıyorsa ona uy |
 | 9 | **Yığılmış ihtiyat** (*tek başına zayıf*) | "bir ölçüde etkisi olabileceği kısmen söylenebilir" | Yalnızca kaynağın desteklediği ihtiyatı koru |
 | 10 | **-mektedir zinciri ve öznesiz edilgen** (*tek başına zayıf*) | "kullanılmıştır… analiz edilmiştir… karşılaştırılmıştır… tartışılmaktadır" | Eylemi yapanı adlandır; "-yor", "-di", "var" |
-| 11 | **Her paragrafın başında bağlaç** (*tek başına zayıf*) | "Bu bağlamda… Bununla birlikte… Öte yandan… Sonuç olarak…" | Bağlacı sil; ilişkiyi gerçekten adlandıranı koru |
+| 11 | **Her paragrafın başında bağlaç** (*tek başına zayıf*) | "Bu bağlamda… Bununla birlikte… Öte yandan… Sonuç olarak…" | Bağlacı sil; ilişkiyi gerçekten adlandıranı koru (yalnızca paragraf başı sayılır) |
 
 ### C. Şişirme ve ödünç otorite
 
@@ -155,6 +168,7 @@ Yeni bir kalıp, eksik bir belirti ifadesi ya da daha iyi bir örnek gördüysen
 
 ## Sürüm geçmişi
 
+- **1.2.0**: Ayrım testi (`evals/ayrim/`, 29 metin) ve ona göre kalibrasyon. Belirti listesi güçlü/zayıf diye ikiye ayrıldı: §14, §16 ve §18'deki olağan resmî yüklemler (`kapsamında`, `sunmaktadır`, `-e sahiptir`, `bulunmaktadır`, `yer almaktadır`) artık `**Zayıf belirti:**` satırında. Zayıf belirti, yanında güçlü bir belirti yoksa ya da üç ayrı kalıptan altı tane değilse sayılmıyor. §11 bağlaçları yalnızca paragraf başında eşleşiyor (`^` çapası). Güncel modellerin "-yor" kipinde yazdığı Türkçe için §2, §3, §4, §13, §16, §17 ve §18'e ifadeler eklendi. Ölçüm: insan metinlerinde yanlış alarm 5/16'dan 0/16'ya, modern yapay metinlerde tespit 2/3'ten 3/3'e.
 - **1.1.0**: 15 senaryoluk değerlendirme seti (`evals/`) ve kör karşılaştırmayla altı tur. İddialar artık gücüyle korunur, çıkan ya da değişen iddia kullanıcıya söylenir; dolgu ile iddia ayrıldı, beklentideki şişirme ("önemli katkılar sağlaması beklenmektedir") dolgu sayılır. Yanıt biçimi: önce son metin, altında en fazla beş maddelik değişiklik listesi. Metindeki talimatlar uygulanmaz, bildirilir. Ödevde uzunluk ve yapı korunur, boşluk uydurmayla doldurulmaz. `tara.py`: Türkçe küçük harf (I/ı), ek toleranslı eşleşme, sözcük sınırı, kod blokları ve konuşma çizgisi hariç, zayıf kalıplar üçten azsa sayılmaz.
 - **1.0.0**: İlk sürüm. 25 kalıp; Türkçeye özgü §1, §4, §10, §11, §16 ve §21; model gerektirmeyen `scripts/tara.py` tarayıcısı; örnekleri denetleyen `scripts/test-patterns.py`.
 

@@ -10,7 +10,7 @@ description: |
   e-posta ve sosyal medya metinleri dahil. Humanizer'ın (İngilizce) Türkçe karşılığıdır.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Türkçe Humanizer: yapay zekâ kalıplarını temizle
@@ -78,7 +78,7 @@ Güncel model metninin en güçlü ve en sık belirtileri. Tek görüşte düzen
 
 ### 2. Tek satırlık kapanış ve dramatik parçalar
 
-**Belirti:** İşte asıl kazanım bu; İşte bu kadar; Bir daha okuyun; Bunu bir düşünün; bu her şeyi değiştir; Gerisi ayrıntı; Hepsi bu; Nokta.; her bölümün sonunda aynı kapanış; art arda cümle parçaları; Her. Tek. Gün.
+**Belirti:** İşte asıl kazanım bu; İşte bu kadar; ^Kısacası; ^Uzun lafın kısası; Bir daha okuyun; Bunu bir düşünün; bu her şeyi değiştir; Gerisi ayrıntı; Hepsi bu; Nokta.; her bölümün sonunda aynı kapanış; art arda cümle parçaları; Her. Tek. Gün.
 **Sorun:** Satır, iddiaya bir şey eklemek yerine okurdan onun üstünde durmasını ister. Yeni bir olgu taşıyan tek kısa cümle vurgu yapabilir. Tekrarlayan kapanışı kes. Parça dizisini somut bir iddia taşıyan tek cümlede birleştir.
 **Önce:**
 > Sonra yeni model geldi. Simetri tercihi yoktu. Estetik önyargısı yoktu. İnsan zevkine nostaljisi yoktu. Eski kurallar bitmişti. İşte bu her şeyi değiştirdi.
@@ -87,7 +87,7 @@ Güncel model metninin en güçlü ve en sık belirtileri. Tek görüşte düzen
 
 ### 3. Derin görünen sözler
 
-**Belirti:** asıl mesele; asıl soru şu; işin özü; özünde; esasında; temelde; aslına bakarsanız; daha derinde; X'in dili; X'in dilidir; X'in mimarisi; X'in para birimi; bir aynadır; bir tuzağa dönüşür; X'in DNA'sı; gizli kahraman; X'in sırrı; X'in anahtarı
+**Belirti:** asıl mesele; asıl soru şu; cevap … yatıyor; yanıt … yatıyor; sırrı … yatıyor; işin özü; özünde; esasında; temelde; aslına bakarsanız; daha derinde; X'in dili; X'in dilidir; X'in mimarisi; X'in para birimi; bir aynadır; bir tuzağa dönüşür; X'in DNA'sı; gizli kahraman; X'in sırrı; X'in anahtarı
 **Sorun:** Sıradan bir nokta gizli bir hakikat ya da özdeyiş gibi giydirilir; giydirme ayrıntı eklemez. Sözü somut iddiayla değiştir. Başlıklara da bak: "Performansın Gizli Kahramanı" gibi bir başlık aynı kalıbın tıklama tuzağı biçimidir.
 **Önce:**
 > Asıl soru şu: ekipler uyum sağlayabilecek mi? İşin özünde mesele kurumsal hazırlık.
@@ -100,7 +100,7 @@ Güncel model metninin en güçlü ve en sık belirtileri. Tek görüşte düzen
 
 ### 4. Noktaya gelmeden sahne kurmak
 
-**Belirti:** Hadi başlayalım; Gelin birlikte inceleyelim; Gelin yakından bakalım; Şunu bilmelisiniz; Bilmeniz gereken her şey; Lafı uzatmadan; Dürüst olalım; Dürüst olmak gerekirse; Açıkçası?; Bakın; Şöyle ki; Bu yazıda … ele alınacaktır; Bu çalışmada … incelenmiştir; Günümüzde; Tarih boyunca; İnsanlık var olduğundan beri; hayatımızın vazgeçilmez bir parçası; Bilindiği üzere; teknolojinin hızla gelişmesiyle
+**Belirti:** Hadi başlayalım; Peki ya; Peki bu; Şimdi gelelim; Gelin birlikte inceleyelim; Gelin yakından bakalım; Şunu bilmelisiniz; Bilmeniz gereken her şey; Lafı uzatmadan; Dürüst olalım; Dürüst olmak gerekirse; Açıkçası?; Bakın; Şöyle ki; Bu yazıda … ele alınacaktır; Bu çalışmada … incelenmiştir; Günümüzde; Tarih boyunca; İnsanlık var olduğundan beri; hayatımızın vazgeçilmez bir parçası; Bilindiği üzere; teknolojinin hızla gelişmesiyle
 **Sorun:** Yazar noktayı söylemek yerine noktayı duyurur ya da bir samimiyet anı sahneler. Türkçede bunun ödev biçimi de var: "Günümüzde teknolojinin hızla gelişmesiyle…" gibi hiçbir şey söylemeyen genel giriş ve "Bu çalışmada X ele alınmıştır" gibi metnin kendini anons etmesi. Girişi kaldır, yalnızca tonunu değil: "Teknoloji geliştikçe eğitim de değişiyor" aynı girişin kılık değiştirmiş hâlidir. Sına: bu cümle başka herhangi bir konunun ödevine de aynen yapışabilir mi? Yapışabiliyorsa kes ve metne ilk gerçek iddiayla başla. İstisna: makale özetinde ve raporda arka plan cümlesi türün parçasıdır; silme, somutlaştır ("Günümüzde … büyük önem kazanmaktadır" → "Dijital oyunlar derslerde giderek daha çok kullanılıyor"). Somutlaştıracak bilgi metinde yoksa arka planı çalışmanın ele aldığı soruna bağla; genel eğilimi başka sözcüklerle yeniden söylemek aynı girişi korur. Cümle içindeki "açıkçası" ya da "bak" sıradandır; belirti, sıradan bir iddianın önündeki bağımsız açılıştır.
 **Önce:**
 > Günümüzde teknolojinin hızla gelişmesiyle eğitim de dönüşmektedir. Bu yazıda uzaktan eğitimin avantajları ele alınacaktır. Hadi başlayalım.
@@ -177,7 +177,7 @@ Güncel model metninin en güçlü ve en sık belirtileri. Tek görüşte düzen
 
 ### 11. Her paragrafın başında bağlaç
 
-**Belirti:** Bu bağlamda; Bu noktada; Bu doğrultuda; Bu çerçevede; Bu kapsamda; Öte yandan; Bununla birlikte; Bunun yanı sıra; Ayrıca; Sonuç olarak; Özetle; Nihayetinde; Son olarak; Dolayısıyla; Bu nedenle
+**Belirti:** ^Bu bağlamda; ^Bu noktada; ^Bu doğrultuda; ^Bu çerçevede; ^Bu kapsamda; ^Öte yandan; ^Bununla birlikte; ^Bunun yanı sıra; ^Ayrıca; ^Sonuç olarak; ^Özetle; ^Nihayetinde; ^Son olarak; ^Dolayısıyla; ^Bu nedenle
 **Sorun:** Her paragraf ve çoğu cümle bir bağlaçla açılır; bağlaç fikirleri bağlamaz, geçiş varmış gibi gösterir. Bir bağlacı yalnızca iki fikir arasındaki ilişkiyi gerçekten adlandırıyorsa koru. Çoğu zaman bağlacı silmek yeterlidir; cümle zaten öncekinin devamıdır. *Tek başına zayıf.*
 **Önce:**
 > Bu bağlamda, kullanıcı testleri önemlidir. Bununla birlikte, testler maliyetlidir. Öte yandan, maliyet uzun vadede geri döner. Sonuç olarak, test yapılmalıdır.
@@ -199,7 +199,7 @@ Altındaki olgu genelde sağlamdır. Onu tut, giydirmeyi çıkar.
 
 ### 13. Şişirilmiş önem
 
-**Belirti:** önemli bir rol oynamaktadır; büyük önem taşımaktadır; kilit rol; dönüm noktası; çığır açan; kalıcı bir iz; miras bırakmıştır; geleceğe ışık tutmaktadır; yeni ufuklar açmaktadır; giderek artan; sürekli gelişen; Zorluklar ve Gelecek; Gelecek Perspektifi; gelecek parlak; heyecan verici günler bizi bekliyor; doğru yönde atılmış bir adım
+**Belirti:** önemli bir rol oynamaktadır; büyük önem taşımaktadır; kilit rol; kilit bir rol; rol oynuyor; rol üstleniyor; büyük önem taşıyor; göz ardı edilemez; dönüm noktası; çığır açan; kalıcı bir iz; miras bırakmıştır; geleceğe ışık tutmaktadır; yeni ufuklar açmaktadır; giderek artan; sürekli gelişen; Zorluklar ve Gelecek; Gelecek Perspektifi; gelecek parlak; heyecan verici günler bizi bekliyor; doğru yönde atılmış bir adım
 **Sorun:** Sıradan bir ayrıntının bir değişimi işaretlediği, bir miras kanıtladığı ya da bir gelecek vadettiği söylenir. Üç ölçekte görülür: bir ifade, kalıp bir "zorluklar ve gelecek" bölümü, bir uğurlama paragrafı. Olguyu tut, önemi at. Son somut olguyla bitir; kaynak gerçek plan veriyorsa onu kullan.
 **Önce:**
 > Enstitü 1989'da kurularak bölgesel istatistiğin evriminde bir dönüm noktası olmuş ve bugüne kalıcı bir iz bırakmıştır. Bu girişim yönetimin yerelleşmesinde önemli bir rol oynamaktadır.
@@ -212,7 +212,8 @@ Altındaki olgu genelde sağlamdır. Onu tut, giydirmeyi çıkar.
 
 ### 14. Belirsiz ilişki
 
-**Belirti:** ile ilişkilendirilmektedir; ile ilişkilidir; ile bağlantılıdır; ile bağlantılı olarak; ile ilgili olarak; kapsamında; çerçevesinde; bünyesinde
+**Belirti:** ile ilişkilendirilmektedir; ile ilişkilidir; ile bağlantılıdır; ile bağlantılı olarak; ile ilgili olarak; bünyesinde
+**Zayıf belirti:** kapsamında; çerçevesinde
 **Sorun:** Metin iki şeyin bağlantılı olduğunu söyler ama nasıl olduğunu söylemez. "Şirketin yönetimiyle ilişkilendirilmektedir", CEO mu, yönetim kurulu üyesi mi, danışman mı olduğunu gizler. Kaynağın verdiği ilişkiyi adlandır. Kaynak söylemiyorsa bir rol uydurmak yerine belirsiz ifadeyi koru.
 **Önce:**
 > Kendisini kurup yönettiği Rajhans Orkestrası ile ilişkilendirilmektedir. Konserler, 50. yıl kutlamaları kapsamında düzenlenmiştir.
@@ -230,7 +231,8 @@ Altındaki olgu genelde sağlamdır. Onu tut, giydirmeyi çıkar.
 
 ### 16. Reklam dili ve çeviri kokusu
 
-**Belirti:** eşsiz; büyüleyici; nefes kesen; muhteşem; kalbinde yer alan; zengin kültürel miras; zengin bir; mutlaka görülmesi gereken; doğal güzellik; sunmaktadır; sunar; ev sahipliği yapmaktadır; hitap etmektedir; deneyimlemek; -e olanak tanımaktadır; olanak tanır; mümkün kılmaktadır; -e sahiptir; sahip olan; anlamına gelmektedir; hayat bulmaktadır
+**Belirti:** eşsiz; büyüleyici; nefes kesen; muhteşem; kalbinde yer alan; zengin kültürel miras; mutlaka görülmesi gereken; ev sahipliği yapmaktadır; deneyimlemek; hayat bulmaktadır; büyülüyor; cezbediyor; damakta iz bırakan; izlerini taşıyor; hak ettiği yeri
+**Zayıf belirti:** zengin bir; doğal güzellik; sunmaktadır; sunar; hitap etmektedir; -e olanak tanımaktadır; olanak tanır; mümkün kılmaktadır; -e sahiptir; sahip olan; anlamına gelmektedir
 **Sorun:** Metin bir reklam gibi okunur; özellikle yer, kültür, ürün ve kurum anlatırken. Türkçede buna İngilizceden birebir çevrilmiş fiil kalıpları eşlik eder: "sunmaktadır" (offers), "ev sahipliği yapmaktadır" (hosts), "-e sahiptir" (has), "bir geliştirici olarak" (as a developer), "deneyimlemek" (experience). Şeyin ne olduğunu söyle. "Sahiptir"i çoğu yerde iyelik ekiyle karşıla: "üç modüle sahiptir" yerine "üç modülü var". "Bir Unity geliştiricisi olarak" kimlik bilgisi taşıyorsa silme, düz söyle: "Unity'yle çalışıyorum ve…".
 **Önce:**
 > Gonder bölgesinin kalbinde yer alan Alamata, zengin kültürel mirası ve nefes kesen doğal güzellikleriyle ziyaretçilerine eşsiz bir deneyim sunmaktadır. Şehir dört müzeye ev sahipliği yapmaktadır.
@@ -239,7 +241,7 @@ Altındaki olgu genelde sağlamdır. Onu tut, giydirmeyi çıkar.
 
 ### 17. Ödünç otorite
 
-**Belirti:** uzmanlar; uzmanlara göre; araştırmalar göstermektedir; çalışmalar göstermektedir; bilim insanlarına göre; birçok kaynak; bazı eleştirmenler; gözlemciler; yaygın kabul görmektedir; genel kabul; sektör raporları; ulusal ve uluslararası basında yer almıştır; aktif sosyal medya varlığı; N takipçi
+**Belirti:** uzmanlar; uzmanlara göre; araştırmalar göstermektedir; çalışmalar göstermektedir; araştırmalar gösteriyor; çalışmalar gösteriyor; veriler … işaret ediyor; bilim insanlarına göre; birçok kaynak; bazı eleştirmenler; gözlemciler; yaygın kabul görmektedir; genel kabul; sektör raporları; ulusal ve uluslararası basında yer almıştır; aktif sosyal medya varlığı; N takipçi
 **Sorun:** Bir ad ya da adsız bir otorite, söylenenin yerine geçer. Adsız uzmanlar iddiayı, prestijli yayın listesi kişiyi ayakta tutar. Kaynak metin gerçek kaynağı ve ne dediğini veriyorsa onu kullan. Yoksa ikiye ayır. Ansiklopedik ya da tanıtım metninde kaynaksız iddiayı ya da listeyi kes. Yazarın kendi metninde (ödev, blog, e-posta) ya da kullanıcı "bilgiler kalsın" dediyse iddia yazarındır: otoriteyi at, iddiayı tut ("Araştırmalar motivasyonu etkilediğini göstermektedir" → "Uzaktan eğitim motivasyonu da etkiliyor"; "uzmanlarca dünya standardında sayılır" → "dünya standardında sayılıyor") ve yanıtta kaynak eklemesini öner. Asla kaynak uydurma. Tek başına atıf eksikliği belirti değildir; çoğu yazı kaynaksızdır.
 **Önce (adsız otorite):**
 > Nehir, kendine özgü özellikleriyle araştırmacıların ilgisini çekmektedir. Uzmanlara göre bölge ekosisteminde kritik bir rol oynamaktadır.
@@ -252,7 +254,8 @@ Altındaki olgu genelde sağlamdır. Onu tut, giydirmeyi çıkar.
 
 ### 18. "-dır", "var" ve "yapar"dan kaçmak
 
-**Belirti:** işlevi görmektedir; olarak hizmet vermektedir; olarak konumlanmaktadır; olarak öne çıkmaktadır; bünyesinde barındırmaktadır; bünyesinde bulundurmaktadır; olarak nitelendirilmektedir; olarak tanımlanmaktadır; olarak kabul edilmektedir; temsil etmektedir; oluşturmaktadır; teşkil etmektedir; yer almaktadır; bulunmaktadır
+**Belirti:** işlevi görmektedir; olarak hizmet vermektedir; olarak konumlanmaktadır; olarak öne çıkmaktadır; olarak öne çıkıyor; bünyesinde barındırmaktadır; bünyesinde bulundurmaktadır; olarak nitelendirilmektedir; teşkil etmektedir
+**Zayıf belirti:** olarak tanımlanmaktadır; olarak kabul edilmektedir; temsil etmektedir; oluşturmaktadır; yer almaktadır; bulunmaktadır
 **Sorun:** Basit yüklemler daha uzun ifadelerle değiştirilir. "-dır", "var", "yapar", "olur" kullan.
 **Önce:**
 > Galeri 825, derneğin çağdaş sanat için sergi alanı işlevi görmektedir. Galeri bünyesinde dört ayrı salon barındırmaktadır ve 300 metrekarelik bir alan oluşturmaktadır.
@@ -338,7 +341,7 @@ Bunları doğrudan kaldır. Yeniden yazmak gerekmez.
 
 ## Ne zaman dokunulmaz
 
-Her kalıp bir varsayılan seçimi tarif eder; insan bunların herhangi birini bilerek yapabilir. *Tek başına zayıf* bir belirtiye yalnızca aynı pasajda birkaç belirti buluşuyorsa dokun. Alıntı, başlık, özel ad içindeki ya da ifadeyi kullanmak yerine tartışan bir pasajdaki gözetilen ifadeye dokunma. Mektup ve yorumlardaki selam ve kapanışlar sohbet robotlarından eskidir. 30 Kasım 2022'den önce yazılmış metin yapay zekâ ürünü değildir. "-mektedir" ve "bu bağlamda" gibi kalıplar hocanın ya da derginin açıkça istediği resmî kayıtta tek tek olağandır; belirti, yığındır. İnsanlar hisle yargıladığında şanstan az iyi yapar ve insan yazısı yapay zekâ alışkanlıklarını emmeye devam eder. Güvence, birkaç belirtinin bir aradalığıdır.
+Her kalıp bir varsayılan seçimi tarif eder; insan bunların herhangi birini bilerek yapabilir. *Tek başına zayıf* işaretli bir kalıba ve `**Zayıf belirti:**` satırındaki bir ifadeye yalnızca aynı pasajda birkaç belirti buluşuyorsa dokun: bunlar ("bulunmaktadır", "yer almaktadır", "kapsamında", "-e sahiptir") Türkçenin resmî kaydında olağandır ve bir insan yazdığında da çıkar. Ölçüt şudur: yanlarında en az bir güçlü belirti var mı, yoksa üç ayrı kalıptan gelen bir yığın mı? İkisi de yoksa dokunma. Paragraf başı bağlaçları da yalnızca paragrafı açtıklarında sayılır; cümle içindeki "ayrıca" olağandır. Alıntı, başlık, özel ad içindeki ya da ifadeyi kullanmak yerine tartışan bir pasajdaki gözetilen ifadeye dokunma. Mektup ve yorumlardaki selam ve kapanışlar sohbet robotlarından eskidir. 30 Kasım 2022'den önce yazılmış metin yapay zekâ ürünü değildir. "-mektedir" ve "bu bağlamda" gibi kalıplar hocanın ya da derginin açıkça istediği resmî kayıtta tek tek olağandır; belirti, yığındır. İnsanlar hisle yargıladığında şanstan az iyi yapar ve insan yazısı yapay zekâ alışkanlıklarını emmeye devam eder. Güvence, birkaç belirtinin bir aradalığıdır.
 
 Anlamı bozmadıkça yazarın sesini taşıyan ayrıntıları koru:
 

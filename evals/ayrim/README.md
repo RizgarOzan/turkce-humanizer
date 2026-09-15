@@ -33,7 +33,25 @@ python evals/ayrim/olcum.py            # özet
 python evals/ayrim/olcum.py --ayrinti  # dosya dosya bulgular
 ```
 
-## 15 Eylül 2026 ölçümü (v1.1.0)
+## Ölçümler
+
+### 15 Eylül 2026, v1.2.0 (kalibrasyon sonrası)
+
+| set | n | işaretlenen | ort. bulgu | ort./100 kelime |
+|---|---|---|---|---|
+| İnsan — olağan kayıt | 10 | 0/10 | 0,0 | 0,0 |
+| İnsan — resmî/ağır kayıt | 6 | 0/6 | 0,0 | 0,0 |
+| Yapay — klasik YZ Türkçesi | 10 | 10/10 | 9,8 | 13,8 |
+| Yapay — modern/kaçamak | 3 | 3/3 | 4,0 | 7,3 |
+
+Eşik analizi: k = 1'de 13/13 doğru tespit, 0/16 yanlış alarm.
+
+Kalibrasyon bu korpusa bakılarak yapıldığı için aşırı uyum riski var. Held-out
+denetimi `evals/` altındaki 15 örnek metinle yapıldı (düzeltme tasarlanırken
+kullanılmadılar): 14 yapay metnin hepsi işaretlendi, tek insan metni
+(`ornek-4-insan.md`, Ömer Seyfettin) 0 bulgu aldı.
+
+### 15 Eylül 2026, v1.1.0 (kalibrasyon öncesi)
 
 | set | n | işaretlenen | ort. bulgu | ort./100 kelime |
 |---|---|---|---|---|
@@ -42,25 +60,15 @@ python evals/ayrim/olcum.py --ayrinti  # dosya dosya bulgular
 | Yapay — klasik YZ Türkçesi | 10 | 10/10 | 10,3 | 14,5 |
 | Yapay — modern/kaçamak | 3 | 2/3 | 1,3 | 2,4 |
 
-Eşik analizi ("sayılan bulgu ≥ k ise yapay de"):
+İki zayıf nokta çıkmıştı, ikisi de v1.2.0'da kapatıldı:
 
-| k | doğru tespit | yanlış alarm |
-|---|---|---|
-| 1 | 12/13 | 5/16 |
-| 3 | 11/13 | 3/16 |
-| 6 | 10/13 | 0/16 |
-
-**Okunuşu.** Olağan kayıtta yanlış alarm yok ve klasik YZ Türkçesi tam yakalanıyor;
-bulgu yoğunluğu arada beş kat fark veriyor. İki zayıf nokta var:
-
-- **Resmî kayıtta yanlış alarm.** Elle yazılmış bir otel tanıtımı ve bir denetim raporu
-  beşer bulgu alıyor — orta seviye bir YZ metniyle aynı. Sebep, §18 ("bulunmaktadır",
-  "yer almaktadır") ve §16 ("-e sahiptir") kalıplarının *tek başına güçlü* sayılması.
-  SKILL.md'nin "Ne zaman dokunulmaz" bölümü §10 ve §11 için "belirti, yığındır" diyor
-  ama §18 ve §16 bu korumanın dışında. Tarayıcı bir kanıt değil, bakılacak yer listesi
-  olduğu için bu skill'in kendi kararını bozmuyor; ancak `grade.py`'nin `max_findings`
-  denetimi bu gürültüyü aynen devralıyor.
+- **Resmî kayıtta yanlış alarm.** Elle yazılmış bir otel tanıtımı ve bir denetim
+  raporu beşer bulgu alıyordu — orta seviye bir yapay metinle aynı. Sebep, §16
+  ("-e sahiptir") ve §18 ("bulunmaktadır", "yer almaktadır") kalıplarının tek
+  başına güçlü sayılması, bir de §11'in cümle içindeki "ayrıca"yı paragraf başı
+  bağlacı sanmasıydı. Çözüm: `**Zayıf belirti:**` satırı, `^` çapası ve zayıf
+  belirtinin ancak yığında sayılması.
 - **Modern YZ Türkçesini kaçırma.** `korpus/yapay-zor/02-kacamak.txt` sıfır bulgu
-  alıyor, `03-modern-yz.txt` bir bulgu. Kalıp listesi resmî YZ kaydına göre ayarlı;
-  "-yor" kipinde yazan güncel modeller listeye takılmıyor. Skill'in kendisi (SKILL.md'yi
-  okuyan model) bu metinleri temizleyebiliyor, `tara.py` göremiyor.
+  alıyordu. Kalıp listesi resmî YZ kaydına ayarlıydı; "-yor" kipinde yazan güncel
+  modeller listeye takılmıyordu. Çözüm: §2, §3, §4, §13, §16, §17 ve §18'e
+  "-yor" kipindeki karşılıklar eklendi.

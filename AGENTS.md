@@ -18,6 +18,7 @@ Skill'i taşınabilir tut. Onu bir iki ajan aracına bağlayan talimat yazma.
 - `agents/openai.yaml`: OpenAI uyumlu ajanlar için görünen ad ve varsayılan prompt.
 - `scripts/validate-package.py`: paket dosyalarını ve paylaşılan değerleri denetler.
 - `scripts/test-patterns.py`: her kalıbın Önce/Sonra örneklerini belirti listesine karşı denetler.
+- `evals/ayrim/olcum.py`: tarayıcının ayrım gücünü ölçer (insan Türkçesinde yanlış alarm, yapay Türkçede tespit).
 - `scripts/tara.py`: bir metinde belirti ifadelerini model olmadan arar.
 - `scripts/tr.py`: SKILL.md ayrıştırıcı ve Türkçe küçük harf yardımcıları; diğer iki betik bunu kullanır.
 
@@ -26,7 +27,8 @@ Skill'i taşınabilir tut. Onu bir iki ajan aracına bağlayan talimat yazma.
 `SKILL.md` ile `README.md`'yi eşzamanlı tut.
 
 - **Kalıplar:** 1'den başlayıp boşluksuz numaralanır, en güçlü ve en sık olan önce. Yeni bir belirti ancak hiçbir mevcut kalıp onu kapsamıyorsa yeni kalıp olur; önce mevcut bir kalıba katmayı dene. Kalıp ekler, siler ya da yeniden numaralarsan README tablolarını, `## N kalıp` başlığını ve bütün `§` atıflarını güncelle. Doğrulayıcı sayıyı başlıklardan türetir.
-- **Belirti satırı:** `**Belirti:**` ile başlar, ifadeler `;` ile ayrılır. Ek kalıpları başa tireyle (`-mektedir`), noktalama kalıpları olduğu gibi (`, ve `), joker `…` ile yazılır. Yapısal kalıplarda (üçleme, tekrar eden başlangıç) Belirti satırı olmayabilir.
+- **Belirti satırı:** `**Belirti:**` ile başlar, ifadeler `;` ile ayrılır. Ek kalıpları başa tireyle (`-mektedir`), noktalama kalıpları olduğu gibi (`, ve `), joker `…` ile, yalnızca paragraf başında aranacaklar `^` çapasıyla (`^Bu bağlamda`) yazılır. Yapısal kalıplarda (üçleme, tekrar eden başlangıç) Belirti satırı olmayabilir.
+- **Zayıf belirti satırı:** İsteğe bağlı `**Zayıf belirti:**` satırı, Türkçenin resmî kaydında bir insan yazdığında da çıkan ifadeleri taşır. `counted()` bunları ancak yanlarında güçlü bir belirti varsa ya da üç ayrı kalıptan altı tane varsa sayar. Kalıbın tamamı zayıfsa bunun yerine Sorun satırına *Tek başına zayıf.* yaz.
 - **Örnekler:** `**Önce:**`/`**Sonra:**` satırlarını `>` alıntı satırları izler; sayıları eşit olmalı. Önce en az bir belirti içerir, Sonra hiçbirini içermez ve tire barındırmaz. `test-patterns.py` bunu denetler.
 - **Türkçe kural belirti değildir:** başlıkta büyük harf ve kıvrık tırnak TDK kuralıdır; İngilizce kılavuzdan bu maddeleri taşıma.
 - **Sürüm:** `SKILL.md` `metadata.version`, README'nin ilk sürüm kaydı ve `plugin.json` aynı sürümü taşır. Skill'e üst düzey `version` alanı ekleme.

@@ -23,6 +23,7 @@ class Pattern:
     number: int
     title: str
     phrases: list[str] = field(default_factory=list)
+    weak_phrases: list[str] = field(default_factory=list)
     before: list[str] = field(default_factory=list)
     after: list[str] = field(default_factory=list)
     weak_alone: bool = False
@@ -59,6 +60,10 @@ def parse_skill(path: Path = SKILL_PATH) -> list[Pattern]:
         if line.startswith("**Belirti:**"):
             body = line[len("**Belirti:**"):].strip()
             current.phrases = [p.strip() for p in body.split(";") if p.strip()]
+        elif line.startswith("**Zayıf belirti:**"):
+            body = line[len("**Zayıf belirti:**"):].strip()
+            current.weak_phrases = [p.strip() for p in body.split(";") if p.strip()]
+            current.phrases += current.weak_phrases
         elif "tek başına zayıf" in lower(line):
             current.weak_alone = True
         if line.startswith("**Önce"):
@@ -79,6 +84,10 @@ def find_phrases(text: str, phrases: list[str]) -> list[str]:
     hits = []
     for phrase in phrases:
         p = lower(phrase)
+        # "^" ile başlayan ifade yalnızca satır (paragraf) başında aranır
+        anchored = p.startswith("^")
+        if anchored:
+            p = p[1:]
         body = p[1:] if p.startswith("-") else p
         # "…" joker: aynı cümle içinde en fazla dört sözcük (ekli sözcük tek sayılır)
         parts = [re.escape(s.strip()) for s in body.split("…") if s.strip()]
@@ -88,7 +97,9 @@ def find_phrases(text: str, phrases: list[str]) -> list[str]:
         # "-mektedir" gibi ek kalıpları ve ", ve" gibi noktalama kalıpları kelime içinde
         # aranır; harfle başlayanlar kelime başında. Türkçe ekler sağ sınırı bozduğu için
         # sağda harf devamına her zaman izin verilir.
-        if p.startswith("-"):
+        if anchored:
+            regex = r"(?m)^[\s>*_#+-]*" + core
+        elif p.startswith("-"):
             regex = core
         elif p[0].isalpha():
             regex = rf"(?<![^\W\d_]){core}"
@@ -115,15 +126,23 @@ def scan(text: str, patterns: list[Pattern] | None = None) -> list[dict]:
         for p in patterns:
             for phrase in find_phrases(line, p.phrases):
                 out.append({"satir": lineno, "kalip": p.number, "baslik": p.title,
-                            "ifade": phrase, "zayif": p.weak_alone})
+                            "ifade": phrase.lstrip("^"),
+                            "zayif": p.weak_alone or phrase in p.weak_phrases})
     return out
 
 
 def counted(findings: list[dict]) -> list[dict]:
-    """Sayılan bulgular: güçlüler her zaman; zayıflar ancak üç ya da daha fazlaysa (§ 'Ne zaman dokunulmaz')."""
+    """Sayılan bulgular (§ 'Ne zaman dokunulmaz': güvence, belirtilerin bir aradalığıdır).
+
+    Güçlü belirtiler her zaman sayılır. Zayıf belirtiler tek başına Türkçenin resmî
+    kaydında olağandır (mevzuat, tez, denetim raporu bunları bir insan yazdığında da
+    kullanır), bu yüzden ancak şu iki durumda sayılır: yanlarında en az bir güçlü
+    belirti varsa, ya da üç ayrı kalıptan gelen en az altı zayıf belirti varsa.
+    """
     weak = [f for f in findings if f["zayif"]]
     strong = [f for f in findings if not f["zayif"]]
-    return strong + (weak if len(weak) >= 3 else [])
+    yigin = len(weak) >= 6 and len({f["kalip"] for f in weak}) >= 3
+    return strong + (weak if strong or yigin else [])
 
 
 def dash_lines(text: str) -> list[int]:
