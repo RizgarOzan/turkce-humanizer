@@ -1,0 +1,1 @@
+Ben de aynı sorunu yaşadım, kartı değiştirene kadar uğraştım. Bende sorun güç kaynağındaymış, 550 watt yetmiyormuş. 750'ye çıkardım, mavi ekran kesildi. Senin sistemde ekran kartı ne? Bir de sürücüyü DDU ile tamamen silip temiz kurulum yapmayı dene, bende bir ara o da işe yaramıştı. Anakart BIOS güncellemesi de olabilir ama ona en son bakarım, riskli.

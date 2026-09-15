@@ -1,0 +1,9 @@
+# 🚀 Kurulum Rehberi
+
+Hadi başlayalım! Bu rehberde bilmeniz gereken her şeyi adım adım ele alacağız.
+
+**Hızlı:** Kurulum süreci oldukça hızlandırılmıştır.
+**Kolay:** Sadece birkaç komutla kurulum tamamlanmaktadır.
+**Güçlü:** Sistem, güçlü bir altyapı sunmaktadır.
+
+Öncelikle, Docker'ın sistemde kurulu olduğundan emin olunmalıdır. Ardından depo klonlanmalı ve yapılandırma dosyası düzenlenmelidir. Bu sadece bir kurulum değil, aynı zamanda güçlü bir altyapıya ilk adımdır. Uzmanlara göre konteyner tabanlı yaklaşım, modern yazılım geliştirmede kritik bir rol oynamaktadır. Umarım yardımcı olur! Başka bir sorunuz varsa bana bildirin.

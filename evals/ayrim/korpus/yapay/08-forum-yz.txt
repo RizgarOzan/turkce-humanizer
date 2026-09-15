@@ -1,0 +1,7 @@
+Harika bir soru! Yaşadığınız sorun oldukça yaygın bir durumdur ve genellikle birden fazla faktörden kaynaklanmaktadır.
+
+Öncelikle, güç kaynağının yeterliliği kritik bir rol oynamaktadır. Bu bağlamda, sisteminizin toplam güç tüketimini hesaplamanız önerilmektedir. Ayrıca, sürücü güncellemeleri de performans açısından büyük önem taşımaktadır.
+
+Bunun yanı sıra, BIOS güncellemesi de değerlendirilebilir. Ancak bu, her zaman ilk çözüm olmalıdır anlamına gelmez; dikkatli bir yaklaşım gerektirir.
+
+Umarım bu bilgiler yardımcı olmuştur! Başka bir konuda yardımcı olabilir miyim?
