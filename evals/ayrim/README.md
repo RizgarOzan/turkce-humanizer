@@ -41,15 +41,27 @@ python evals/ayrim/olcum.py --ayrinti  # dosya dosya bulgular
 |---|---|---|---|---|
 | İnsan — olağan kayıt | 10 | 0/10 | 0,0 | 0,0 |
 | İnsan — resmî/ağır kayıt | 6 | 0/6 | 0,0 | 0,0 |
-| Yapay — klasik YZ Türkçesi | 10 | 10/10 | 9,8 | 13,8 |
-| Yapay — modern/kaçamak | 3 | 3/3 | 4,0 | 7,3 |
+| Yapay — klasik YZ Türkçesi | 10 | 10/10 | 11,0 | 15,5 |
+| Yapay — modern/kaçamak | 3 | 3/3 | 4,3 | 8,0 |
 
-Eşik analizi: k = 1'de 13/13 doğru tespit, 0/16 yanlış alarm.
+Eşik analizi: k = 3'e kadar 13/13 doğru tespit, 0/16 yanlış alarm.
 
 Kalibrasyon bu korpusa bakılarak yapıldığı için aşırı uyum riski var. Held-out
 denetimi `evals/` altındaki 15 örnek metinle yapıldı (düzeltme tasarlanırken
 kullanılmadılar): 14 yapay metnin hepsi işaretlendi, tek insan metni
 (`ornek-4-insan.md`, Ömer Seyfettin) 0 bulgu aldı.
+
+### Gerileme denetimi
+
+Kalibrasyon hiçbir tespiti feda etmedi. v1.1.0 ile v1.2.0 aynı 29 metin ve 15
+eval örneği üzerinde karşılaştırıldı:
+
+- Belirti listesinden **hiçbir ifade çıkarılmadı**; 271 ifadeden 293'e çıkıldı.
+  Zayıf işaretlenenler de SKILL.md'de duruyor, yalnızca ayrı bir satırda; skill'i
+  okuyan model hepsini görmeye devam ediyor.
+- **Hiçbir yapay metin tek bir bulgu bile kaybetmedi**; 25 metnin 14'ünde bulgu
+  arttı, kalanında aynı kaldı.
+- İnsan metinlerinde işaretlenen dosya sayısı 5'ten 0'a düştü.
 
 ### 15 Eylül 2026, v1.1.0 (kalibrasyon öncesi)
 

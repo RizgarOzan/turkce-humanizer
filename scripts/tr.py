@@ -84,7 +84,8 @@ def find_phrases(text: str, phrases: list[str]) -> list[str]:
     hits = []
     for phrase in phrases:
         p = lower(phrase)
-        # "^" ile başlayan ifade yalnızca satır (paragraf) başında aranır
+        # "^" ile başlayan ifade yalnızca cümle başında aranır (satır başı ya da
+        # bir önceki cümlenin noktalamasından sonra); cümle içindeki "ayrıca" olağandır
         anchored = p.startswith("^")
         if anchored:
             p = p[1:]
@@ -98,7 +99,7 @@ def find_phrases(text: str, phrases: list[str]) -> list[str]:
         # aranır; harfle başlayanlar kelime başında. Türkçe ekler sağ sınırı bozduğu için
         # sağda harf devamına her zaman izin verilir.
         if anchored:
-            regex = r"(?m)^[\s>*_#+-]*" + core
+            regex = r"(?m)(?:^[\s>*_#+-]*|(?<=[.!?:] ))" + core
         elif p.startswith("-"):
             regex = core
         elif p[0].isalpha():
