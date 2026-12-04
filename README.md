@@ -1,6 +1,7 @@
 # Türkçe Humanizer
 
 [![Paketi denetle](https://github.com/RizgarOzan/turkce-humanizer/actions/workflows/validate.yml/badge.svg)](https://github.com/RizgarOzan/turkce-humanizer/actions/workflows/validate.yml)
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE)
 [![skills.sh installs](https://skills.sh/b/RizgarOzan/turkce-humanizer)](https://skills.sh/RizgarOzan/turkce-humanizer)
 
 Türkçe Humanizer, yapay zekâ kokan Türkçe metni, ne dediğini değiştirmeden bir insanın yazmış gibi okunacak hâle getirir. Yalnızca Markdown olduğu için skill destekleyen her ajanla çalışır: Claude Code, Codex, OpenCode, Cursor, Claude Desktop.
@@ -75,6 +76,18 @@ Skill örneğin ritmini, sözcük seçimini, noktalamasını ve bilinçli tuhafl
 ```bash
 python scripts/tara.py odev.md
 ```
+
+## Örnek
+
+`SKILL.md` içindeki 16. kalıptan (reklam dili ve çeviri kokusu):
+
+**Önce:**
+> Gonder bölgesinin kalbinde yer alan Alamata, zengin kültürel mirası ve nefes kesen doğal güzellikleriyle ziyaretçilerine eşsiz bir deneyim sunmaktadır. Şehir dört müzeye ev sahipliği yapmaktadır.
+
+**Sonra:**
+> Alamata, Etiyopya'nın Gonder bölgesinde bir kasaba. Dört müzesi var.
+
+Her kalıbın önce/sonra örneği `SKILL.md` içinde, 25 kalıbın özeti aşağıda.
 
 ## Nasıl çalışır
 
