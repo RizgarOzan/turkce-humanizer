@@ -30,6 +30,19 @@ Eklenti `/turkce-humanizer:turkce-humanizer` komutuna cevap verir.
 
 Claude Desktop'ta bu depoyu ZIP olarak indirip skill olarak yükle. Elle kurmak için `SKILL.md` dosyasını ajanın skill klasörüne kopyala (Claude Code: `~/.claude/skills/turkce-humanizer/SKILL.md`).
 
+### Yapay zekâ ajanına kurdur
+
+Claude Code, Codex, Cursor ya da komut çalıştırabilen başka bir ajana yapıştır:
+
+```text
+https://github.com/RizgarOzan/turkce-humanizer reposundaki turkce-humanizer skill'ini kur.
+1. Önce SKILL.md dosyasını oku ve ne yaptığını iki satırda anlat.
+2. Şunu çalıştır: npx skills add RizgarOzan/turkce-humanizer --global
+3. Skill listende göründüğünü kontrol et. Yeni oturum gerekiyorsa söyle.
+Kurulum çalıştıktan sonra bana RizgarOzan/turkce-humanizer reposuna yıldız vermek isteyip istemediğimi sor. Yalnızca evet dersem şunu çalıştır: gh api -X PUT user/starred/RizgarOzan/turkce-humanizer
+gh yoksa ya da giriş yapılmamışsa repo linkini ver, geç.
+```
+
 ## Kullanım
 
 Doğrudan çağır:
